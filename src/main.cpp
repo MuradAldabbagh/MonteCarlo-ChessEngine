@@ -1,12 +1,27 @@
 #include <iostream> // Included multiple libraries for various functionalities. 
 #include <string> // Of which some may not be used in this code snippet but could be useful for future extensions of the chess game.
 #include <vector> // Subject to change based on the specific requirements of the chess engine implementation.
-#include <algorithm>
-#include <numeric>
-#include <cmath>
-#include <random>
 
 using namespace std;
+
+enum Pieces {
+    empty, wpawn, wknight, wbishop, wrook, wqueen, wking, bpawn, bknight, bbishop, brook, bqueen, bking
+};
+
+enum MoveType : uint8_t {
+    quiet = 0, doublePawnPush = 1, castleKingside = 2, castleQueenside = 3, capture = 4, enPassant = 5,
+    promotionKnight = 8, promotionBishop = 9, promotionRook = 10, promotionQueen = 11
+    promotionCaptureKnight = 12, promotionCaptureBishop = 13, promotionCaptureRook = 14, promotionCaptureQueen = 15
+};
+
+class Move {
+    Move(int from, int to, MoveType type)
+    int from();
+    int to();
+    int type();
+    bool isCapture() {return type() & 4;}
+    bool isPromotion() {return type() & 8;}
+}
 
 class ChessGame {
     private:
