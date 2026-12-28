@@ -4,7 +4,7 @@
 #include <cstdint> // For fixed-width int types.
 
 
-using namespace std;
+using namespace std; // Remove later on, since namespace error for 'empty'.
 
 enum Pieces {Empty, wpawn, wknight, wbishop, wrook, wqueen, wking, bpawn, bknight, bbishop, brook, bqueen, bking};
 
@@ -32,10 +32,10 @@ class Move {
 
 
 // Direction tables, change in {row, column}.
-static const int Knight_Dir[8][2] = {{-1,2}, {1,2}, {2,1}, {2,-1}, {-2,1}, {-2,-1}, {-1,-2}, {1,-2}}; // L-shaped jump.
-static const int King_Dir[8][2] = {{1,1}, {1,0}, {1,-1}, {0,-1}, {-1,-1}, {-1,0}, {-1,1}, {0,1}}; // 8 neighbouring squares, Queen can slide along these too.
-static const int Rook_Dir[4][2] = {{1,0}, {0,1}, {-1,0}, {0,-1}}; // Straight lines only.
-static const int Bishop_Dir[4][2] = {{1,1}, {1,-1}, {-1,-1}, {-1,1}}; // Diagonals only.
+static const int Knight_Dir[8][2] = {{-1,2}, {1,2}, {2,1}, {2,-1}, {-2,1}, {-2,-1}, {-1,-2}, {1,-2}};
+static const int King_Dir[8][2] = {{1,1}, {1,0}, {1,-1}, {0,-1}, {-1,-1}, {-1,0}, {-1,1}, {0,1}}; // Queen can slide along these too.
+static const int Rook_Dir[4][2] = {{1,0}, {0,1}, {-1,0}, {0,-1}};
+static const int Bishop_Dir[4][2] = {{1,1}, {1,-1}, {-1,-1}, {-1,1}};
 
 // Helper functions.
 inline bool isWhite(Pieces piece) {return piece >= wpawn && piece <= wking;} // Is it white?
@@ -44,7 +44,7 @@ inline bool isColour(Pieces piece, Colour colour) {return (colour == white) ? is
 inline bool inBounds(int row, int col) {return row >= 0 && row < 8 && col >= 0 && col < 8;} // Is the square (row, col) on the board?
 inline Colour opposite(Colour colour) {return colour == white ? black : white;} // Other colour.
 
-// Converts square index (0-63) to algebraic notation (e.g. 0 -> a8, 63 -> h1).
+// Converts square index (0-63) to chess algebraic notation.
 inline string squareName(int square) {
     return string(1, 'a' + (square % 8)) + to_string(8 - (square / 8));
 }
@@ -85,7 +85,7 @@ class ChessGame {
 
     public:
         ChessGame() {
-            _board[0][0] = brook; // Black pieces are capitalised
+            _board[0][0] = brook; // Black pieces
             _board[0][1] = bknight;
             _board[0][2] = bbishop;
             _board[0][3] = bqueen;
@@ -94,7 +94,7 @@ class ChessGame {
             _board[0][6] = bknight;
             _board[0][7] = brook;
 
-            _board[7][0] = wrook; // White pieces are lower case
+            _board[7][0] = wrook; // White pieces
             _board[7][1] = wknight;
             _board[7][2] = wbishop;
             _board[7][3] = wqueen;
@@ -125,7 +125,6 @@ class ChessGame {
             }
         }
 };
-
 
 int main() {
     ChessGame game;
